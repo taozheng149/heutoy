@@ -1,0 +1,67 @@
+{layout name="layout/default" /}
+<div class="layui-card">
+    <div class="layui-card-body">
+        <table
+            class="layui-hide"
+            id="form_data"
+            data-operate-edit="{:$auth->check('cms.form_data/edit')}"
+            data-operate-del="{:$auth->check('cms.form_data/del')}"></table>
+    </div>
+</div>
+
+<!-- 表格左侧按钮 toolbar  -->
+<script type="text/html" id="toolbar">
+    <a href="javascript:;" lay-event="refresh" class="layui-btn btn-refresh layui-bg-black">
+        <i class="fa fa-refresh"></i>
+    </a>
+    <button class="layui-btn layui-bg-red btn-disabled disabled" lay-event="del">
+        <i class="fa fa-trash"></i>
+        {:__('Del')}
+    </button>
+</script>
+
+<script>
+    layui.use(["badou"], function () {
+        var bdTable = layui.bdTable;
+        var table = layui.table;
+        var layer = layui.layer;
+        var dropdown = layui.dropdown;
+        var badou = layui.badou;
+        var laytpl = layui.laytpl;
+        var form_data = layui.form_data;
+
+        bdTable.api.init({
+            table: table,
+            extend: {
+                index_url: "cms.form_data/index?fcode={$fcode}",
+                del_url: "cms.form_data/del",
+                multi_url: "cms.form_data/multi",
+                table: "cms_form_data",
+            },
+        });
+        var cols=[
+            { type: "checkbox" },
+            { field: "id", title: "ID", width: 80, sort: true },
+        ];
+
+        Config.formFields.forEach(function (item) {
+            cols.push({ field: item.name, title: __(item.description) });
+        });
+
+        cols.push({   title: __("Operate"),
+            width: 300,
+            templet: bdTable.api.formatter.operate
+        });
+        bdTable.render({
+            elem: "#form_data",
+            url: bdTable.extend.index_url,
+            pk: "id",
+            even: true,
+            toolbar: "#toolbar",
+            page: true,
+            cols: [
+                cols
+            ],
+        });
+    });
+</script>

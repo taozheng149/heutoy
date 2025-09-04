@@ -1,0 +1,12 @@
+[2025-07-14T09:56:38+08:00][sql] CONNECT:[ UseTime:0.001268s ] mysql:host=127.0.0.1;port=3306;dbname=;charset=utf8mb4
+[2025-07-14T09:56:38+08:00][sql] SELECT 1 [ RunTime:0.000528s ]
+[2025-07-14T09:56:38+08:00][sql] SHOW DATABASES [ RunTime:0.000560s ]
+[2025-07-14T09:56:38+08:00][sql] CONNECT:[ UseTime:0.000347s ] mysql:host=127.0.0.1;port=3306;dbname=heyue;charset=utf8mb4
+[2025-07-14T09:56:38+08:00][sql] SELECT 1 [ RunTime:0.000067s ]
+[2025-07-14T09:56:38+08:00][sql] SHOW FULL COLUMNS FROM `hy_admin` [ RunTime:0.001705s ]
+[2025-07-14T09:56:38+08:00][sql] SELECT * FROM `hy_admin` WHERE  `username` = 'admin' LIMIT 1 [ RunTime:0.000205s ]
+[2025-07-14T09:56:38+08:00][sql] UPDATE `hy_admin`  SET `password` = '$2y$10$DHNWA6b6MMNEZmXFKwiNyuRaHWYowPYI6mqPHE9tz9FJOZ5piukei'  WHERE  `id` = 1 [ RunTime:0.001798s ]
+[2025-07-14T09:56:38+08:00][sql] SHOW FULL COLUMNS FROM `hy_user` [ RunTime:0.000581s ]
+[2025-07-14T09:56:38+08:00][sql] UPDATE `hy_user`  SET `password` = '$2y$10$fEOQCdMBNqCrcpF6maI5.usQY5uwsH4S4EPXkvXligARCDPw985Ja'  WHERE  `id` = 1 [ RunTime:0.000135s ]
+[2025-07-14T09:56:38+08:00][sql] SHOW FULL COLUMNS FROM `hy_config` [ RunTime:0.000288s ]
+[2025-07-14T09:56:38+08:00][sql] UPDATE `hy_config`  SET `value` = '合越玩具'  WHERE  `name` = 'site_name' [ RunTime:0.001005s ]

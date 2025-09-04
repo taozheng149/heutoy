@@ -1,0 +1,137 @@
+{layout name="layout/default" /}
+
+<script src="__CDN__/modules/cms/js/change_lang.js"></script>
+<style>
+    .layui-form-label {
+        width: 120px;
+    }
+    .layui-input-block {
+        margin-left: 150px;
+    }
+</style>
+<div class="layui-card">
+  <div class="layui-card-body">
+    <div class="layui-tabs layui-tabs-card" lay-options="{index: 0}">
+      <ul class="layui-tabs-header">
+        <li class>常规配置</li>
+        <li class>百度配置</li>
+        <li class>必应配置</li>
+      </ul>
+      <div class="layui-tabs-body">
+
+        <div class="layui-tabs-item">
+          <form class="layui-form" action="{:url('linksubmit.config/index')}"
+            method="post">
+            {:token_field()}
+            <div class="layui-form-item">
+              <label class="layui-form-label">提交域名</label>
+              <div class="layui-input-block">
+                <input
+                  type="text"
+                  name="row[site]"
+                  value="{$config.site}"
+                  placeholder="请输入提交域名（例如：www.baidu.com）"
+                  autocomplete="off"
+                  class="layui-input" />
+              </div>
+            </div>
+
+            <div class="layui-form-item">
+              <div class="layui-input-block">
+                <button class="layui-btn btn-theme-color" lay-submit>保存</button>
+                <button type="reset"
+                  class="layui-btn layui-btn-primary">重置</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <!-- baidu -->
+        <div class="layui-tabs-item">
+          <form class="layui-form" action="{:url('linksubmit.config/index')}"
+            method="post">
+            {:token_field()}
+
+            <div class="layui-form-item">
+              <label class="layui-form-label">普通收录token</label>
+              <div class="layui-input-block">
+                <input
+                  type="text"
+                  name="row[baidu_normal_token]"
+                  value="{$config.baidu_normal_token}"
+                  placeholder="请输入普通收录token"
+                  autocomplete="off"
+                  class="layui-input" />
+              </div>
+            </div>
+
+            <div class="layui-form-item">
+              <label class="layui-form-label">快速收录token</label>
+              <div class="layui-input-block">
+                <input
+                  type="text"
+                  name="row[baidu_daily_token]"
+                  value="{$config.baidu_daily_token}"
+                  placeholder="请输入快速收录token"
+                  autocomplete="off"
+                  class="layui-input" />
+              </div>
+            </div>
+
+            <div class="layui-form-item">
+              <div class="layui-input-block">
+                <button class="layui-btn btn-theme-color" lay-submit>保存</button>
+                <button type="reset"
+                  class="layui-btn layui-btn-primary">重置</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- bing -->
+        <div class="layui-tabs-item">
+          <form class="layui-form" action="{:url('linksubmit.config/index')}"
+            method="post">
+            {:token_field()}
+
+            <div class="layui-form-item">
+              <label class="layui-form-label">API密钥</label>
+              <div class="layui-input-block">
+                <input
+                  type="text"
+                  name="row[bing_token]"
+                  value="{$config.bing_token}"
+                  placeholder="请输入token"
+                  autocomplete="off"
+                  class="layui-input" />
+              </div>
+            </div>
+
+            <div class="layui-form-item">
+              <div class="layui-input-block">
+                <button class="layui-btn btn-theme-color" lay-submit>保存</button>
+                <button type="reset"
+                  class="layui-btn layui-btn-primary">重置</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    layui.use(["badou", "changeLang"], function () {
+        var bdForm = layui.bdForm;
+        var changeLang = layui.changeLang;
+        changeLang({
+            click: function (obj) {
+                top.$(".refresh").trigger("click");
+            },
+        });
+        $(".btn-refresh").on("click", function () {
+            top.$(".refresh").trigger("click");
+        });
+        bdForm.api.bindevent($("form.layui-form"));
+    });
+</script>

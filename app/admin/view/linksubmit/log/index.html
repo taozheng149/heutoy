@@ -1,0 +1,23 @@
+{layout name="layout/default" /}
+<script src="__CDN__/modules/cms/js/change_lang.js"></script>
+<script src="__CDN__/modules/linksubmit/js/log.js"></script>
+<!-- 表格左侧按钮 toolbar  -->
+<script type="text/html" id="toolbar">
+    <a href="javascript:;" lay-event="refresh" class="layui-btn btn-refresh layui-bg-black">
+        <i class="fa fa-refresh"></i>
+    </a>
+
+    <button class="layui-btn layui-bg-red btn-disabled disabled" lay-event="del">
+        <i class="fa fa-trash"></i>
+        {:__('Del')}
+    </button>
+</script>
+
+<div class="layui-card">
+    <div class="layui-card-body">
+        <table
+            class="layui-hide"
+            id="content_sort"
+            data-operate-del="{:$auth->check('linksubmit.log/del')}"></table>
+    </div>
+</div>
